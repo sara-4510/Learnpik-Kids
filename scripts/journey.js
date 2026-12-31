@@ -31,9 +31,22 @@ function mountJourney(board,s){
  board.style.setProperty('--vista',`url("${new URL("assets/worlds/"+game.id+".webp",document.baseURI).href}")`);
  board.style.setProperty('--route',color);
  board.dataset.world=game.id;
+ board.style.setProperty('--portrait',`url("${new URL('assets/worlds/'+game.id+'-mobile.webp',document.baseURI).href}")`);
  const sync=gameScreen(board,signal,()=>{});
  bar.insertAdjacentHTML('beforeend','<button class="tripMap round" aria-label="Level map">'+mapIcon+'</button><b class="tripInfo"></b>');
  const info=$('.tripInfo'),mapButton=$('.tripMap');
+ info.innerHTML='<span></span><time></time>';
+ const missionLabel=info.querySelector('span'), clockLabel=info.querySelector('time');
+ const replay=()=>`<button class="round tripRead" aria-label="Hear again" ${profile.sound&&englishVoice()?'':'hidden'}>${icon('volume')}</button>`;
+ function wireReplay(){
+   const b=board.querySelector('.tripRead');
+   if(b)b.onclick=()=>speakLine(phrase);
+ }
+ function updateReplay(){
+   const b=board.querySelector('.tripRead');
+   if(b)b.hidden=!profile.sound||!englishVoice();
+ }
+ speech?.addEventListener('voiceschanged',updateReplay,{signal});
  mapButton.onclick=()=>map();
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let inner,stage=0,phase,phrase,started=null,elapsed=0,times=[],timer,auto,tick;
@@ -41,7 +54,8 @@ function mountJourney(board,s){
  function pause(){if(started!==null){elapsed=now();started=null}}
  function resume(){if(phase==='play'&&started===null&&!document.hidden&&!dialog.open)started=performance.now()}
  function clock(){
-   info.textContent='Level '+(stage+1)+' · '+Math.min(5,s.points+1)+'/5  '+showTime(Math.floor((times.reduce((a,b)=>a+b,0)+now())/1000));
+   missionLabel.textContent='Level '+(stage+1)+' · Mission '+Math.min(5,s.points+1)+' of 5';
+   clockLabel.textContent=showTime(Math.floor((times.reduce((a,b)=>a+b,0)+now())/1000));
  }
  function ready(){phase='play';elapsed=0;resume();clock()}
  function clear(next){
@@ -70,11 +84,18 @@ function mountJourney(board,s){
      <div><small>${game.name}</small><h2>${done?place:won?'Congratulations!':place}</h2>
      ${won?`<button class="tripPrize" aria-label="${stars} stars">${icon('star')} ${stars}</button>`:''}
      <p>${line}</p>
+     ${won?'':replay()}
      ${won?`<strong>Level ${stage+1} · ${showTime(Math.floor(times.reduce((a,b)=>a+b,0)/1000))}</strong>`:''}
      <button class="primary tripGo ${won?'':'startTrip'}">${done?'Dashboard':won?'Next level':'Let’s go!'} ${icon('play')}</button></div></section>`;
+   wireReplay();
    board.querySelector('.tripHero').onclick=()=>{dance();speakLine(phrase)};
    if(won){board.querySelector('.tripPrize').onclick=dance;dance()}
    const go=board.querySelector('.tripGo');
+   if(won&&!reduced){
+     const prize=board.querySelector('.tripPrize');
+     const number=prize.lastChild;
+     for(let i=1;i<=stars;i++)setTimeout(()=>{if(prize.isConnected)number.data=' '+i},i*30);
+   }
    go.onclick=()=>{if(done)location.hash='games';else map(won?stage:-1)};
    go.focus({preventScroll:true});
    speakLine(won?'Congratulations! You earned '+stars+' stars! '+line:story);
@@ -83,18 +104,19 @@ function mountJourney(board,s){
    clear('map');
    const target=from<0?Math.min(5,progress.length):from+1;
    const msg=names[target];
-   board.innerHTML=`<div class="tripHeading"><small>${place}</small><h2>${msg}</h2><p>Tap level ${target+1}</p></div>
+   board.innerHTML=`<div class="tripHeading"><small>${place}</small><div class="tripCall"><div><h2>${msg}</h2><p>Tap level ${target+1}!</p></div>${replay()}</div></div>
     <div class="trailArea"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
     ${Array.from({length:6},(_,i)=>`<button class="tripStop ${i===target?'beacon':''}" aria-label="${names[i]}, level ${i+1}${progress[i]?', '+progress[i].stars+' stars':''}" ${i>progress.length?'disabled':''}>${i+1}${progress[i]?`<span>${icon('star')}${progress[i].stars}</span>`:i>progress.length?lockIcon:''}</button>`).join('')}
     <div class="trailBuddy">${face}</div></div>`;
+   wireReplay();
    const area=board.querySelector('.trailArea'),svg=area.querySelector('svg'),buddy=area.querySelector('.trailBuddy');
    const stops=[...area.querySelectorAll('button')];
    let travelling=from>=0&&!reduced;
    function layout(){
-     const tall=board.clientWidth<board.clientHeight;
+     const tall=board.clientWidth<=board.clientHeight;
      const pts=tall?trip.route.map(([,y],i)=>{
-       const bend=10*Math.sin((y+trip.route[0][1])*.15);
-       return [(i%2?71:27)+bend,89-i*15.8];
+       const bend=5*Math.sin((y+trip.route[0][1])*.15);
+       return [(i%2?69:31)+bend,89-i*15.6];
      }):
        trip.route.map(([x,y])=>[x,y]);
      const links=[];
@@ -139,7 +161,7 @@ function mountJourney(board,s){
      inner=(game.mode==='rocket'?mountCountingStars:mountAdventure)(field,host);
    }else{
      s.cards=game.deck?.();s.rounds=game.rounds?.(i);
-     board.innerHTML='<div id="round"></div>';
+     board.innerHTML=`<div id="round"></div>`;
      if(s.cards){renderMemory();speak('Find the matching animals!')}else ask();
    }
    ready();tick=setInterval(clock,200);
@@ -174,7 +196,7 @@ function mountJourney(board,s){
  document.addEventListener('visibilitychange',()=>document.hidden?pause():resume(),{signal});
  card();
  return {win,pause,resume,soundChanged(){
-   sync();inner?.soundChanged?.();
+   sync();updateReplay();inner?.soundChanged?.();
    if(profile.sound&&phrase)speakLine(phrase);
  },dispose(){clear('exit');controller.abort();activity.classList.remove('travelling');delete activity.dataset.phase}};
 }

@@ -1,0 +1,80 @@
+/* The same story, map and mission hierarchy as Bubble ABC. */
+.tripCall{display:flex;align-items:center;justify-content:center;gap:8px}
+.tripRead{background:#f0ebff;color:#562fc0;flex:none;width:44px;height:44px}
+.tripCard .tripRead{display:none}
+.tripInfo time{margin-left:10px}
+@media (orientation:portrait){
+ #activity.travelling .journey.board{background-image:var(--portrait);background-position:center;background-size:cover}
+ #activity.travelling[data-phase=map] .journey.board{background-size:100% 100%}
+ .journey .tripHeading{top:2%;left:3.5%;translate:none;width:auto;max-width:62%;background:none;box-shadow:none;text-align:left;padding:0;z-index:2}
+ .tripHeading small{font:600 clamp(20px,5.4vw,34px)/1.05 var(--round);display:block;color:white;text-shadow:0 2px 3px #073557,0 0 9px #142144b0}
+ .tripHeading .tripCall{display:inline-flex;background:white;margin-top:8px;border-radius:18px;padding:6px 6px 6px 12px;box-shadow:0 4px 0 #9bdaef,0 6px 14px #05346835}
+ .tripHeading h2,.tripHeading p{font:550 clamp(13px,3.7vw,19px)/1.15 var(--round);margin:1px 0}
+ .tripHeading p{color:#6934de}
+ .tripHeading .tripRead{width:38px;height:38px}
+ .journey .trailArea{inset:clamp(85px,13dvh,134px) 2% 5%}
+ .journey .tripStop{width:clamp(46px,13vw,74px);font-size:clamp(21px,6vw,33px);border-width:3px;box-shadow:0 5px 0 #075b7c,0 6px 15px #00254e55}
+ .journey .tripStop.beacon{box-shadow:0 5px #d9840b,0 0 0 6px #fff47fb3,0 0 25px 12px #ffd83b}
+ .journey .tripStop span{font-size:15px;padding:1px 8px;top:104%;border-width:2px}
+ .journey .tripStop>svg{width:22px;height:22px}
+ .journey .trailBuddy{max-width:16vw}
+ .journey .tripCard{width:min(93%,520px);margin:58px auto 20px;gap:0}
+ .journey .tripHero{width:75%;height:min(34dvh,290px);z-index:1}
+ .tripHero img{max-height:min(34dvh,290px)}
+ .tripCard>div{background:#fffffff7;border-radius:30px;padding:clamp(14px,2.8dvh,26px) 5%;box-shadow:0 7px #abeaff,0 12px 30px #02375945}
+ .tripCard h2{font-size:clamp(24px,7vw,36px);margin:5px 0}
+ .tripCard p{font-size:clamp(17px,4.7vw,22px);line-height:1.25;margin:10px auto}
+ .tripCard .tripRead:not([hidden]),.tripCard .tripGo{display:inline-flex;vertical-align:middle;margin:10px 3px 2px}
+ .tripCard .tripGo{padding-inline:16px}
+ .tripCard .coverFriend{width:min(27dvh,58vw);border-width:4px}
+ #activity.travelling[data-phase=play] .gamebar .back{display:none}
+ #activity.travelling[data-phase=play] .gamebar{padding:9px 9px 0;gap:7px}
+ #activity.travelling[data-phase=play] .gamebar :is(.gameSound,.tripMap){height:42px;width:42px}
+ #activity.travelling .tripInfo{display:flex;align-items:center;position:absolute;inset:11px 105px auto 8px;justify-content:space-between;gap:3px;font-size:clamp(12px,3.55vw,18px);padding:0;background:none}
+ .tripInfo span,.tripInfo time{background:#06365bee;color:white;border:1px solid #fff8;border-radius:30px;padding:8px;line-height:18px;white-space:nowrap}
+ .tripInfo time{margin:0;color:#fff1a0;font-size:1.12em}
+ .journey.playingTrip:not(:has(.flightBoard)){padding:66px 3vw 18px;justify-content:center}
+ .journey.playingTrip #round{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2dvh,21px);background:transparent;box-shadow:none;padding:0;max-width:600px}
+ .journey #round .prompt{color:white;background:#07375ce8;border-radius:23px;padding:8px 12px;margin:0;box-shadow:0 4px #0e314355}
+ .journey .prompt h2{font:600 clamp(19px,5.6vw,30px)/1.12 var(--round)}
+ .journey #round .scene{width:100%;min-height:clamp(146px,28dvh,290px);border:4px solid white;box-shadow:0 6px #95d8ef;border-radius:26px}
+ .journey #round .answers{width:100%;margin:9px 0 0;gap:9px}
+ .journey #round .option{min-height:clamp(62px,10dvh,96px);box-shadow:0 6px #c5c5fa,0 8px 12px #18345244;min-width:0}
+ .journey #round .feedback:not(:empty){margin:4px 0 0;color:#22365c;background:white;border-radius:20px;padding:8px 15px;box-shadow:0 3px #afdef4}
+ .journey #round .feedback:empty{display:none}
+ .journey #hint{min-height:45px;margin:3px 0}
+ .journey #round .deck{width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 6px}
+ .journey .animal{border:2px solid white}
+ .journey .adScene .adTitle,.journey .task{margin-top:58px}
+}
+@media(max-width:360px) and (orientation:portrait){
+ #activity.travelling .tripInfo{font-size:11px}
+ .tripInfo span,.tripInfo time{padding:7px 5px}
+ .journey .tripHeading{max-width:60%}
+ .tripCard .tripGo{font-size:16px}
+}
+@media(max-height:670px) and (orientation:portrait){
+ .journey .tripHero,.journey .tripHero img{height:23dvh}
+ .tripCard .coverFriend{width:21dvh}
+ .journey .tripCard{margin:54px auto 14px}
+ .journey .tripStop span{font-size:13px}
+ .journey #round .scene{min-height:130px}
+ .journey.playingTrip #round{gap:8px}
+ .journey #round .option{min-height:56px}
+ .journey #round .prompt{padding:5px 9px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #activity.travelling[data-phase=play] .back{display:none}
+ #activity.travelling .tripInfo{font-size:12px;left:6px;padding:7px}
+ .journey .adTitle,.journey .task{margin:6px 108px 0 195px}
+ .journey.playingTrip:not(:has(.flightBoard)){padding:54px 14px 12px}
+ .journey.playingTrip #round{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px 15px;padding:10px}
+ .journey #round .prompt,.journey #round .feedback,.journey #hint{grid-column:2;margin:0}
+ .journey #round .prompt h2{font-size:20px}
+ .journey #round :is(.scene,.deck){grid-column:1;grid-row:1/5;min-height:150px;padding:6px}
+ .journey .answers{margin:0;gap:6px}
+ .journey #round .option{min-height:55px}
+ .journey .deck{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+ .journey .animal{font-size:24px}
+}
+
