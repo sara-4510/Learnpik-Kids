@@ -1,0 +1,30 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="gold" cx=".42" cy=".3" r=".69">
+      <stop stop-color="#fff6a0"/><stop offset=".42" stop-color="#ffe45b"/>
+      <stop offset=".79" stop-color="#ffc321"/><stop offset="1" stop-color="#fc9410"/>
+    </radialGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fffcce"/><stop offset=".5" stop-color="#ffe763"/><stop offset="1" stop-color="#ffae1a"/>
+    </linearGradient>
+    <path id="star" d="M48 16Q60-5 72 16L84 36 107 41Q126 46 111 63L95 79 97 101Q98 119 80 111L60 101 40 111Q22 119 23 101L25 79 9 63Q-6 46 13 41L36 36Z"/>
+    <radialGradient id="blush">
+      <stop stop-color="#ff7b56"/><stop offset="1" stop-color="#ff8a57" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <use href="#star" fill="#eb820e" y="3"/>
+  <use href="#star" fill="url(#gold)" stroke="url(#edge)" stroke-width="2.8"/>
+  <g fill="#fffbd8">
+    <ellipse cx="51" cy="23" rx="4" ry="10" transform="rotate(32 51 23)"/>
+    <ellipse cx="21" cy="48" rx="9" ry="3" transform="rotate(-16 21 48)"/>
+  </g>
+  <g fill="url(#blush)">
+    <ellipse cx="33" cy="73" rx="13" ry="9"/><ellipse cx="87" cy="73" rx="13" ry="9"/>
+  </g>
+  <g fill="#46243b">
+    <ellipse cx="42" cy="62" rx="5.8" ry="8"/><ellipse cx="78" cy="62" rx="5.8" ry="8"/>
+    <path d="M51 71Q60 74 69 71C68 84 52 84 51 71"/>
+  </g>
+  <g fill="white"><circle cx="40" cy="59" r="2"/><circle cx="76" cy="59" r="2"/></g>
+  <path d="M54 78q6-5 12 0-6 6-12 0" fill="#ff776b"/>
+</svg>

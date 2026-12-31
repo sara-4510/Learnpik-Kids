@@ -1,0 +1,182 @@
+/* Two full-page steps, using the same five friends as the games. */
+body.welcoming{
+  position:relative;isolation:isolate;min-height:100svh;
+  background:#a4eaff url(../assets/field.webp) center bottom/100% 100% no-repeat;
+}
+.welcoming header{background:transparent;box-shadow:none;z-index:2}
+.welcoming .top{height:clamp(74px,12vh,108px)}
+.welcoming .brand{color:#242855}
+.welcoming .brand b{color:#682ada}
+.welcoming nav,.welcoming footer{display:none}
+.welcoming :is(#parents,#sound),#editPlayer{
+  border:none;box-shadow:0 4px 0 #4174be38,0 5px 15px #00479410;color:#3d3765;
+}
+.welcoming :is(#parents,#sound):hover{color:#683ade;background:white;transform:translateY(-2px)}
+#editPlayer{
+  width:44px;height:44px;display:grid;place-items:center;overflow:hidden;border-radius:50%;
+  background:#d3f4ff;box-shadow:0 0 0 2px white,0 0 0 4px #d5c3ff;
+}
+#editPlayer img{width:92%;height:42px;object-fit:contain}
+#editPlayer:hover{box-shadow:0 0 0 3px #8058f3}
+#playerName{overflow-wrap:anywhere}
+.hero>div{min-width:0;max-width:52%}
+.hero h1:has(#playerName){font-size:clamp(32px,4.15vw,58px);line-height:1.02}
+.hero h1:has(#playerName.longName){font-size:clamp(24px,3vw,41px)}
+.welcoming main,#welcome{display:grid;align-items:stretch}
+#welcome{color:#242859;text-align:center;align-items:center;padding:24px 0 max(14svh,90px)}
+.welcomeBody{width:100%;max-width:1110px;margin:auto}
+#welcome h1{
+  font:650 clamp(54px,6vw,87px)/1.1 var(--round);letter-spacing:-.035em;
+  text-shadow:0 4px #ffffff95;
+}
+#welcome h1 em{font-style:normal;color:#7138e7}
+.welcomePrompt{
+  display:flex;justify-content:center;align-items:center;gap:12px;
+  margin:14px auto clamp(33px,6vh,67px);font:510 clamp(20px,2vw,27px)/1.2 var(--round);color:#30466c;
+}
+#hearWelcome{width:37px;height:37px;background:#ffffffc9;border:0;color:#6632d3;box-shadow:0 3px 0 #3873ab33}
+#hearWelcome:hover{background:white}
+#hearWelcome .ic{width:20px}
+.skyThings{pointer-events:none;position:absolute;inset:0;z-index:-1;overflow:hidden}
+.flightTrail{width:clamp(125px,15vw,243px);position:absolute;top:17%;right:7%;rotate:-9deg}
+.twinkle{position:absolute;background:#ffc325;width:34px;aspect-ratio:1;clip-path:polygon(50% 0,63% 34%,100% 50%,64% 65%,50% 100%,36% 65%,0 50%,37% 34%);rotate:-9deg}
+.twinkle:nth-of-type(1){top:25%;left:18%}
+.twinkle:nth-of-type(2){top:21%;left:20.5%;background:white;width:21px}
+.twinkle:nth-of-type(3){top:74%;right:22%;width:32px;rotate:12deg}
+.twinkle:nth-of-type(4){top:71%;right:20%;background:white;width:19px}
+.bunny{--wash:#ffe5ef;--glow:#ffafd4;--top:#ff78a7;--base:#f24683;--edge:#d82767}
+.turtle{--wash:#e1fff1;--glow:#85f1cd;--top:#2dd8ad;--base:#04b794;--edge:#00907c}
+.crab{--wash:#fff6cd;--glow:#ffdb7d;--top:#ffb137;--base:#ff8d1e;--edge:#e66810}
+.owl{--wash:#f1eaff;--glow:#ceb6ff;--top:#ac84ff;--base:#8657f5;--edge:#6838d5}
+.parrot{--wash:#e3f5ff;--glow:#9bdcff;--top:#51bdff;--base:#2983f6;--edge:#1e60d9}
+.ageList,.avatarList{display:flex;align-items:center;justify-content:center}
+.ageList{gap:clamp(12px,1.65vw,26px);width:100%;margin:auto}
+.ageChoice{
+  display:flex;flex-direction:column;min-width:0;flex:1;position:relative;
+  padding:clamp(6px,.65vw,10px);border-radius:20% / 15%;background:white;
+  box-shadow:0 7px 0 #cee5f2,0 16px 24px #1b609033;transition:transform .2s,box-shadow .22s;
+}
+.ageArt{
+  width:100%;position:relative;isolation:isolate;aspect-ratio:1.04;display:grid;place-items:center;
+  border-radius:17% 17% 0 0;overflow:hidden;background:linear-gradient(165deg,var(--wash),var(--glow));
+}
+.ageArt img{
+  display:block;position:absolute;bottom:0;width:92%;height:94%;object-fit:contain;object-position:center bottom;
+  filter:drop-shadow(0 5px 4px #5125691c);pointer-events:none;transition:scale .22s;transform-origin:center bottom;
+}
+.bunny .ageArt img{height:107%;bottom:-13%}
+.crab .ageArt img,.turtle .ageArt img{bottom:8%;height:84%;width:95%;object-position:center}
+.owl .ageArt img{bottom:-5%}
+.ageNumber{
+  display:grid;place-items:center;font:660 clamp(41px,4.65vw,68px)/1 var(--round);letter-spacing:-.025em;
+  color:white;text-shadow:0 3px 0 #52224f3d;width:100%;aspect-ratio:2.25;
+  border-radius:0 0 15% 15% / 0 0 35% 35%;background:linear-gradient(var(--top),var(--base));
+  border-top:2px solid #ffffff52;box-shadow:inset 0 -5px 0 var(--edge);
+}
+.ageChoice:focus-visible{outline-color:#5920b5;outline-offset:8px}
+@media(hover:hover){
+  .ageChoice:hover{transform:translateY(-13px) rotate(-2deg);box-shadow:0 7px 0 #fff,0 19px 26px #1a4f9145}
+  .ageChoice:nth-child(even):hover{transform:translateY(-13px) rotate(2deg)}
+  .ageChoice:hover img{scale:1.08}
+}
+.ageChoice:active{transform:translateY(6px);box-shadow:0 3px 0 #cee5f2}
+#playerForm{
+  margin:auto;max-width:640px;padding:clamp(23px,3vw,35px);border-radius:34px;background:white;
+  box-shadow:0 7px 0 #cee5f2,0 16px 25px #275b8b24;
+}
+#welcome:has(#playerForm) .welcomePrompt{margin-bottom:25px}
+.avatarList{gap:clamp(12px,1.65vw,22px);margin-bottom:26px}
+.avatarChoice{
+  flex:1;aspect-ratio:1;position:relative;border-radius:50%;background:linear-gradient(var(--wash),var(--glow));
+  transition:scale .16s;
+}
+.avatarChoice:hover{scale:1.05}
+.avatarChoice[aria-pressed=true]{box-shadow:0 0 0 3px white,0 0 0 7px var(--purple)}
+.avatarChoice img{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain}
+.avatarChoice .ic{display:none}
+.avatarChoice[aria-pressed=true] .ic{
+  display:block;position:absolute;right:-3%;bottom:-3%;width:32%;height:32%;background:var(--purple);
+  border-radius:50%;stroke:white;stroke-width:3;padding:4%;
+}
+#playerForm label{font:560 21px var(--round)}
+#playerForm small{font-weight:430;color:var(--soft);font-size:17px}
+#nickname{display:block;background:#f8f6ff;border:2px solid #e5dbfb;border-radius:18px;color:var(--ink);text-align:center;font:520 24px var(--round);padding:12px;width:min(100%,390px);margin:9px auto 23px}
+#nickname::placeholder{color:#756893}
+#playerForm .btns{gap:12px}
+@media(max-width:960px){
+  .flightTrail{right:3%;width:15vw}
+  .twinkle:nth-of-type(1){left:12%}.twinkle:nth-of-type(2){left:10%}
+  .hero p{width:96%}
+}
+@media(min-width:781px) and (max-width:880px){
+  .brand{font-size:23px}.brand img{width:32px}nav a{padding-inline:7px;font-size:13px}
+  .tools{gap:6px}#editPlayer{width:35px;height:35px}#editPlayer img{height:33px}
+}
+@media(max-width:720px){
+  body.welcoming{background-size:145% 100%}
+  .welcoming .top{height:auto;padding:16px 0}
+  #welcome{padding:22px 0 max(11svh,68px)}
+  #welcome h1{font-size:clamp(36px,9.45vw,56px)}
+  .welcomePrompt{font-size:clamp(16px,4.1vw,21px);gap:7px;margin:12px auto 28px;max-width:94%}
+  .flightTrail{top:auto;bottom:12%;right:5%;width:22vw}
+  .twinkle:nth-of-type(1){left:8%;top:auto;bottom:16%}
+  .twinkle:nth-of-type(2){left:14%;top:auto;bottom:20%}
+  .twinkle:nth-of-type(n+3){display:none}
+  .ageList{flex-wrap:wrap;gap:clamp(18px,3vh,29px) 3.3%;max-width:490px}
+  .ageChoice{flex:none;width:31%;padding:5px;box-shadow:0 5px 0 #cee5f2,0 10px 15px #1b60902b}
+  .ageNumber{font-size:clamp(32px,8vw,45px);aspect-ratio:2.05;box-shadow:inset 0 -3px 0 var(--edge)}
+  #playerForm{padding:25px 14px;border-radius:24px}
+  .avatarList{gap:13px}
+  .avatarChoice[aria-pressed=true]{box-shadow:0 0 0 2px white,0 0 0 5px var(--purple)}
+  #playerForm .btns>*{font-size:16px;padding:0 14px;gap:6px}
+  #playerForm .ic{width:18px}
+  #playerForm .avatarChoice .ic{width:34%;height:34%}
+}
+@media(max-width:560px){
+  .hero>div{max-width:49%}
+  .hero h1:has(#playerName){font-size:clamp(25px,6.5vw,34px);max-width:100%}
+  .hero h1:has(#playerName.longName){font-size:clamp(20px,5.2vw,27px)}
+  .hero h1 #playerName{display:inline}
+  .hero p{width:100%}
+  #editPlayer{width:33px;height:33px;margin-right:4px}#editPlayer img{height:33px}
+  body:not(.welcoming) .brand{font-size:clamp(17px,4.85vw,23px)}
+  body:not(.welcoming) .brand img{width:32px}
+  body:not(.welcoming) .tools{gap:6px}
+}
+@media(max-width:370px){
+  body:not(.welcoming) .brand img{width:24px}
+  #editPlayer{width:28px;height:28px}#editPlayer img{height:28px}
+  body:not(.welcoming) .brand{font-size:16px}
+  body:not(.welcoming) .tools{gap:4px}
+  body:not(.welcoming) #parents{padding-inline:6px}
+  #playerForm .btns>*{padding:0 10px}
+}
+@media(max-width:345px){
+  body:not(.welcoming) .brand img{display:none}
+  body:not(.welcoming) #sound{width:34px;height:34px}
+  .hero .primary{padding-inline:8px;gap:3px}
+  #filters button{font-size:11px;gap:3px}
+  #welcome h1{font-size:32px}
+  #welcome:has(#playerForm){padding-block:12px 56px}
+}
+@media(max-height:560px) and (orientation:landscape){
+  #welcome{padding:4px 0 11vh}
+  .welcoming .top{height:58px;padding:5px 0}
+  .ageList{flex-wrap:nowrap;gap:2%;max-width:min(90vw,162vh)}
+  .ageChoice{flex:1}
+  .ageNumber{font-size:clamp(29px,9vh,48px)}
+  #welcome h1{font-size:clamp(32px,9vh,49px)}
+  .welcomePrompt{font-size:17px;margin:4px auto 14px}
+  .flightTrail{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  .flightTrail{animation:planeGlide 3.6s ease-in-out infinite alternate}
+  .twinkle{animation:glimmer 2s ease-in-out infinite alternate}
+  .twinkle:nth-child(odd){animation-delay:-1.6s}
+  .ageChoice,.avatarChoice[aria-pressed=true]{animation:pickIn .42s ease-out backwards}
+  .ageChoice:nth-child(2){animation-delay:.055s}.ageChoice:nth-child(3){animation-delay:.11s}
+  .ageChoice:nth-child(4){animation-delay:.165s}.ageChoice:nth-child(5){animation-delay:.22s}
+}
+@keyframes pickIn{from{opacity:0;translate:0 15px;scale:.92}70%{scale:1.025}to{opacity:1;translate:0;scale:1}}
+@keyframes planeGlide{to{translate:5% -6%;rotate:-4deg}}
+@keyframes glimmer{to{scale:.65;opacity:.68}}

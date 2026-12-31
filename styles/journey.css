@@ -1,0 +1,134 @@
+#activity.travelling{background:#174d71}
+#activity.travelling .gamebar{position:absolute;inset:env(safe-area-inset-top) 0 auto;z-index:5;display:flex;justify-content:flex-end;gap:8px;margin:0;padding:8px 14px;min-height:0;height:auto;pointer-events:none}
+#activity.travelling .gamebar :is(h1,.screenToggle,#helpGame){display:none}
+#activity.travelling .gamebar :is(.gameSound,.back,.tripMap){pointer-events:auto;display:flex;align-items:center;justify-content:center;position:static;width:42px;height:42px;border-radius:50%;box-shadow:0 4px 0 #11297335;background:white;color:#553abf;font-size:0;gap:0;padding:0}
+#activity.travelling .back svg{width:23px;height:23px}
+.tripInfo{position:absolute;left:14px;top:11px;background:#152550ed;color:white;padding:8px 14px;border-radius:30px;font:500 17px var(--round);white-space:pre;font-variant-numeric:tabular-nums}
+#activity.travelling .gamebar [hidden]{display:none!important}
+.journey.board{display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;flex:1 0 auto;width:100%;padding:0;margin:0;border:0;border-radius:0;background:linear-gradient(#07346142,#003d5740),var(--vista) center/cover;overflow:hidden}
+.journey.playingTrip{padding:62px 12px 16px}
+.journey.playingTrip:has(.flightBoard){padding:0;min-height:360px;flex:1}
+.journey .flightBoard.board{width:100%;padding:0;margin:0;border:0}
+.journey #round,.tripCard>div,.tripHeading{background:#fffefa;box-shadow:0 8px #c0f2ff,0 20px 45px #0c224d50;border-radius:32px;padding:clamp(16px,3vw,34px);color:#212356}
+.journey #round{width:min(100%,860px)}
+.tripCard{display:flex;align-items:center;justify-content:center;width:min(92%,970px);gap:4%;margin:64px auto 36px}
+.tripCard>div{width:min(96%,470px);animation:tripRise .38s ease-out}
+.tripCard small,.tripHeading small{font:600 clamp(16px,2vw,22px) var(--round);color:#6842cc}
+.tripCard h2,.tripHeading h2{font:600 clamp(30px,4.2vw,48px)/1.04 var(--round);margin:8px 0;color:#172858}
+.tripCard p,.tripHeading p{font:500 clamp(19px,2.2vw,25px)/1.24 var(--round);margin:12px auto}
+.tripCard strong{display:block;color:#575581}
+.tripGo{margin:22px auto 4px;display:flex;justify-content:center;min-width:65%}
+.tripHero,.trailBuddy{font-size:min(19vw,27vh);line-height:1;animation:tripBob 2.4s ease-in-out infinite;filter:drop-shadow(0 10px 6px #08214a4a);background:none;border:none}
+.tripHero{width:39%;padding:0}
+.tripHero img,.trailBuddy img{width:100%;height:100%;object-fit:contain}
+.tripPrize,.tripStop span{display:inline-flex;justify-content:center;align-items:center;border-radius:40px;gap:6px;background:linear-gradient(#fff9c7,#ffdf75);border:3px solid white;color:#884109;box-shadow:0 3px #ed9e26}
+.tripPrize{padding:4px 24px;font:600 36px var(--round)}
+.tripPrize svg,.tripStop span svg{fill:#ffc428;stroke:#ed8b0c;width:1em;height:1em}
+.tripHeading{position:absolute;top:4%;padding:12px 28px;border-radius:25px;max-width:65%}
+.tripHeading h2{font-size:clamp(24px,3.6vw,40px);margin:3px}
+.tripHeading p{margin:0;font-size:18px}
+.trailArea{position:absolute;inset:29% 4% 5%;container-type:size}
+.trailArea>svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 2px #153b5b66)}
+.trailArea path{fill:none;stroke-linecap:round}
+.trailArea .rim{stroke:#fff9db;stroke-width:29}
+.trailArea .sand{stroke:#eda444;stroke-width:22}
+.trailArea .dots{stroke:white;stroke-width:6;stroke-dasharray:2 16}
+.tripStop{position:absolute;translate:-50% -50%;width:clamp(52px,min(10cqw,18cqh),96px);aspect-ratio:1;border-radius:50%;background:linear-gradient(#73f4ce,#00a482);color:white;border:5px solid white;box-shadow:0 7px #036976,0 12px 16px #01254569;font:600 clamp(25px,4vw,46px) var(--round);text-shadow:0 3px #0003;transition:scale .2s}
+.tripStop:enabled:hover{scale:1.12}
+.tripStop:disabled{background:linear-gradient(#9cb8dc,#496599);box-shadow:0 6px #304a78;opacity:1}
+.tripStop>svg{position:absolute;bottom:-6px;right:-7px;width:26px;height:26px;color:#3b548a;background:white;border-radius:50%;padding:3px}
+.tripStop span{position:absolute;left:50%;top:110%;translate:-50%;font:600 17px var(--round);padding:1px 9px;text-shadow:none;gap:2px}
+.tripStop.beacon{background:linear-gradient(#ffe164,#ff8a14);box-shadow:0 7px #ca6309,0 0 0 10px #ffdf6580,0 0 38px 12px #ffe358;animation:tripGlow 1.6s infinite}
+.trailBuddy{position:absolute;translate:-112% -100%;width:clamp(50px,9cqw,105px);height:clamp(50px,9cqw,105px);font-size:clamp(44px,7cqw,84px);pointer-events:none}
+@keyframes tripBob{50%{transform:translateY(-6%) rotate(5deg)}}
+@keyframes tripRise{from{transform:translateY(18px);opacity:.35}}
+@keyframes tripGlow{50%{scale:1.09}}
+@media(max-aspect-ratio:1/1){
+ .tripCard{flex-direction:column;gap:14px}
+ .tripHero{height:min(26vh,220px);width:60%;font-size:min(22vh,130px)}
+ .tripHeading{top:60px;max-width:94%;padding:8px 16px}
+ .tripHeading p{font-size:16px}
+ .trailArea{inset:170px 3% 6%}
+ .trailBuddy{translate:20% -65%}
+ .tripStop span{top:96%}
+}
+@media(max-width:560px){
+ #activity.travelling .gamebar{padding:9px 6px;gap:5px}
+ .tripInfo{font-size:14px;left:6px;padding:9px}
+ .journey .adTitle,.journey .task{margin-top:56px;padding-top:0}
+ .journey #round{padding:14px 10px}
+ .tripGo{margin-top:14px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .tripHeading{top:8px;padding:5px 20px}
+ .tripHeading small{display:none}
+ .tripHeading p{font-size:15px}
+ .trailArea{inset:24% 4% 9%}
+ .trailBuddy{translate:-115% -50%}
+ .tripCard{margin:38px auto 16px}
+ .tripCard>div{padding:12px}
+ .tripCard h2{font-size:25px}
+ .tripCard p,.tripGo{margin:6px auto}
+ .journey .adTitle,.journey .task{margin:6px 150px 0;padding:0}
+}
+@media(prefers-reduced-motion:reduce){.journey *{animation:none!important;transition:none!important}}
+
+
+.trailArea [data-hop]{stroke:transparent;stroke-width:34;cursor:pointer;pointer-events:stroke}
+.trailArea [data-hop]:hover{stroke:#fff8a96b}
+@media(min-width:561px) and (max-width:850px) and (min-height:521px){
+ .journey .adTitle,.journey .task{margin-top:58px;padding-top:0}
+}
+@media(max-width:360px){
+ .tripInfo{font-size:12px}
+ #activity.travelling .gamebar :is(.gameSound,.back,.tripMap){height:38px;width:38px}
+}
+
+/* Keep each cover and its destination together on every screen. */
+.journey.board{background:linear-gradient(#08234924,#031b4017),var(--vista) center/cover}
+[data-phase=map] .journey{background:var(--vista) center/100% 100%}
+.coverFriend{position:relative;display:block;overflow:hidden;aspect-ratio:1;border:6px solid white;border-radius:50%;box-shadow:0 6px 0 var(--route),0 12px 28px #18145255}
+.coverFriend .art{inset:0;background-size:296% 303%;background-position:calc(13% + var(--col) * .74) var(--row)}
+.tripHero .coverFriend{width:min(100%,40vh);margin:auto}
+.trailBuddy .coverFriend{border-width:3px;box-shadow:0 3px 0 var(--route)}
+.tripHeading{top:3%;left:3%;padding:10px 22px;box-shadow:0 5px var(--route),0 9px 20px #03183433}
+.tripHeading small{font-size:16px}
+.tripHeading h2{font-size:clamp(21px,2.4vw,34px)}
+.tripHeading p{font-size:16px}
+.trailArea{inset:12% 4% 8%}
+.trailArea .rim{stroke:#fffdf1;stroke-width:21}
+.trailArea .sand{stroke:var(--route);stroke-width:15}
+.trailArea .dots{stroke-width:5;stroke-dasharray:2 14}
+.journey[data-world=train] .dots{stroke-dasharray:3 9;stroke-width:10}
+.journey[data-world=stars-count] .sand,.journey[data-world=firefly-echo] .sand{filter:drop-shadow(0 0 5px white)}
+.tripStop{width:clamp(50px,min(8cqw,13cqh),84px);font-size:clamp(23px,3vw,38px);border-width:4px}
+.tripStop:disabled{background:linear-gradient(160deg,color-mix(in srgb,var(--route) 42%,#b6c7e0),#394773)}
+.trailBuddy{translate:-105% -96%;width:clamp(52px,8cqw,96px);height:auto;aspect-ratio:1;display:grid;align-items:center}
+.trailBuddy.rightSide{translate:0 -120%}
+.trailBuddy img{filter:drop-shadow(0 2px 1px white)}
+.tripCard>div{box-shadow:0 7px var(--route),0 16px 40px #0c224d66}
+@media(max-aspect-ratio:1/1){
+ [data-phase=map] .journey{background-size:auto 100%;background-position:50% center}
+ .tripHeading{top:56px;left:50%;translate:-50%;width:max-content;max-width:94%;padding:7px 20px}
+ .tripHeading h2{font-size:22px}
+ .trailArea{inset:156px 2% 5%}
+ .trailBuddy{translate:-144% -65%;width:clamp(48px,16cqw,85px)}
+ .trailBuddy.rightSide{translate:41% -65%}
+ .tripHero .coverFriend{width:min(24vh,180px)}
+ .tripHero{display:grid;place-items:center}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .tripHeading{top:6px;left:12px;padding:5px 14px}
+ .tripHeading h2{font-size:18px}
+ .tripHeading p{font-size:13px}
+ .trailArea{inset:16% 4% 12%}
+ .trailBuddy{width:40px;translate:-115% -55%}
+ .trailBuddy.rightSide{translate:24% -80%}
+ .tripStop span{font-size:13px}
+}
+.trailBuddy.belowStop{translate:-115% 0}
+.journey[data-world=train] .dots{stroke-linecap:butt;stroke-width:12;stroke-dasharray:3 8}
+@media(max-aspect-ratio:1/1) {
+ .trailBuddy.rightSide{translate:53% -65%}
+ .trailBuddy:not(.rightSide){translate:-154% -65%}
+}

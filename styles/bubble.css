@@ -1,0 +1,340 @@
+/* Bubble ABC only. Existing adventure styles still draw the play field. */
+.bubbleBoard .missionTop b{background:#063e73d9;border-color:#b8faff55;gap:10px}
+.bubbleBoard .missionTop b span{color:#ffeb86;border-right:1px solid #ffffff6b;padding-right:10px}
+.bubbleBoard .missionTop .bubbleTime{font-size:21px;font-variant-numeric:tabular-nums;gap:7px;min-width:108px;justify-content:center}
+.bubbleBoard .bubbleTime .ic{width:20px}
+.bubbleBoard .adTitle h2:focus,.bubbleBoard .turtleSpeech h2:focus{outline:0}
+.bubbleBoard .adTitle strong{display:inline-block;min-width:.6em}
+.bubbleBoard .mapButton{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  min-height:46px;color:#166490;background:#e4f6ff;border:1px solid #b9e8fa;
+  border-radius:30px;padding:0 20px;font:580 18px var(--round);
+}
+.bubbleBoard .mapButton:hover{background:#c4edff}
+.bubbleBoard .adStatus{text-align:center}
+.bubbleBoard .adMeter i.lit{background:linear-gradient(#7cf3fa,#1fa9ea)}
+.bubbleBoard .adScene{height:clamp(396px,57svh,535px)}
+.bubbleBoard .adPlay{margin-top:2cqh}
+.bubbleBoard .abcOrb{min-width:43px}
+.bubbleBoard .abcOrb:hover:not(.popped) span{box-shadow:inset 0 2px 10px #fff9,0 0 20px #a0faffad}
+.bubbleBoard .abcOrb.clue span{background-color:#006cc6}
+.turtleParty{
+  position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:6%;
+  padding:2cqh 4cqw;isolation:isolate;
+}
+.cheering{width:min(38cqw,72cqh);filter:drop-shadow(0 12px 13px #0a215871)}
+.turtleSpeech{
+  padding:clamp(20px,6cqh,46px) clamp(20px,4cqw,55px);background:white;color:#242459;
+  border-radius:36px;position:relative;box-shadow:0 7px 0 #bce0ff,0 15px 24px #05356945;
+}
+.turtleSpeech:before{
+  content:"";position:absolute;left:-22px;top:45%;width:24px;height:40px;
+  background:white;clip-path:polygon(100% 0,100% 100%,0 60%);
+}
+.turtleSpeech h2{font:630 clamp(24px,3.9cqw,50px)/1.1 var(--round);letter-spacing:-.02em}
+.turtleSpeech p{font:570 clamp(21px,2.5cqw,33px)/1.15 var(--round);color:#7038d6}
+.finishTime{display:flex;align-items:center;justify-content:center;gap:7px;margin:10px 0 4cqh;font-weight:700;font-size:17px;color:#546087}
+.bubbleBoard .adScene.lagoon{
+  height:clamp(465px,68svh,620px);position:relative;isolation:isolate;
+  background:#00b6ce url(../assets/map.webp) center/100% 100% no-repeat;
+}
+.mapTitle{position:absolute;top:4.4%;left:0;right:0;text-align:center;pointer-events:none}
+.mapTitle h2{
+  font:660 clamp(34px,5cqw,62px)/1.07 var(--round);letter-spacing:-.028em;
+  color:white;text-shadow:0 4px 0 #007199,0 5px 13px #00578299;
+}
+.mapTitle p{
+  color:#124b71;background:#fffffff2;margin-top:12px;display:inline-flex;
+  padding:7px 19px;border-radius:36px;font:520 clamp(15px,2.1cqw,22px)/1.15 var(--round);
+  box-shadow:0 3px 0 #00688c55;
+}
+.swimTrail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.swimTrail path{
+  stroke:white;stroke-width:clamp(4px,.59cqw,8px);stroke-linecap:round;
+  stroke-dasharray:7 15;fill:none;filter:drop-shadow(0 4px 1px #0386ac75)
+}
+.levelStop{
+  --size:clamp(55px,min(9.5cqw,16cqh),112px);
+  position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);translate:-50% -50%;
+  color:#fff;outline-offset:6px;border-radius:50%;
+  transition:scale .2s;
+}
+.stopNumber{
+  background:linear-gradient(#ffe471,#ffa213);display:grid;place-items:center;position:absolute;inset:0;
+  font:660 calc(.52 * var(--size))/1 var(--round);text-shadow:0 3px 0 #b76516a6;
+  box-shadow:inset 0 -5px #e68b00,0 6px #a0652277,0 11px 14px #00477351;
+  border:clamp(4px,.5vw,7px) solid white;border-radius:50%;
+}
+.levelStop:disabled .stopNumber{
+  background:linear-gradient(#a2bbd6,#60779f);text-shadow:0 3px 0 #45598380;
+  box-shadow:inset 0 -5px #516481,0 6px #1f536885,0 10px 15px #00486a55;border-color:#d2eff6;
+}
+.stopNumber .ic{
+  position:absolute;right:-15%;bottom:-8%;width:45%;height:45%;border-radius:50%;background:#647ca2;
+  border:2px solid white;padding:6%;color:white;
+}
+.complete .stopNumber{background:linear-gradient(#59e79c,#0cb283);text-shadow:0 3px #008968;box-shadow:inset 0 -5px #078f69,0 6px #0474759c,0 11px 14px #00477351}
+.complete .stopNumber .ic{background:#00b679;stroke-width:4}
+.nextStop:not(.complete) .stopNumber{outline:4px solid #ffdd5796;outline-offset:4px}
+.levelStop:enabled:hover{scale:1.09}
+.levelStop:enabled:active{scale:.97}
+.levelStop:focus-visible{outline-color:#3417a0}
+.levelBest{
+  position:absolute;top:calc(100% + 11px);left:50%;translate:-50%;background:#074872eb;
+  color:white;display:flex;align-items:center;gap:4px;border-radius:30px;padding:4px 10px;
+  font:530 clamp(14px,1.65vw,18px)/1.1 var(--round);
+}
+.levelBest .ic{width:17px;height:17px;fill:#ffdf34;stroke:#f8b621}
+  position:absolute;bottom:89%;width:140%;height:108%;left:-83%;z-index:2;
+  filter:drop-shadow(0 5px 6px #03466566);pointer-events:none;
+}
+@media(max-width:920px){
+  .bubbleBoard .missionTop{top:13px;left:13px;right:13px}
+  .bubbleBoard .missionTop b{font-size:15px;min-height:36px;padding:6px 10px;gap:7px}
+  .bubbleBoard .missionTop .bubbleTime{font-size:17px;min-width:92px}
+  .bubbleBoard .adTitle{margin-top:60px}
+  .bubbleBoard .adTitle h2{font-size:34px}
+}
+@media(max-width:660px){
+  .bubbleBoard .missionTop{top:10px;left:10px;right:10px}
+  .bubbleBoard .missionTop b{font-size:14px;gap:6px;min-height:32px;padding:4px 9px}
+  .bubbleBoard .missionTop b span{padding-right:6px}
+  .bubbleBoard .missionTop .bubbleTime{font-size:16px;gap:4px;min-width:79px}
+  .bubbleBoard .missionTop .bubbleTime .ic{width:16px;height:18px}
+  .bubbleBoard .adTitle{margin-top:52px}
+  .bubbleBoard .adTitle h2{font-size:clamp(24px,8cqw,34px)}
+  .bubbleBoard .adPlay{margin-top:0}
+  .bubbleBoard .mapButton{padding:0;width:41px;min-height:41px}
+  .bubbleBoard .mapButton span{display:none}
+  .bubbleBoard .adScene{height:clamp(394px,55svh,510px)}
+  .bubbleBoard .adScene.lagoon{height:clamp(410px,62svh,580px);background-size:auto 100%;background-position:88% center}
+  .mapTitle{top:5%;text-align:left;padding-left:4%}
+  .mapTitle h2{font-size:clamp(23px,5.4cqw,36px);max-width:57%;text-wrap:balance}
+  .mapTitle p{font-size:clamp(13px,3.3cqw,16px);max-width:55%;padding:6px 10px;border-radius:14px}
+  .levelStop{--size:clamp(43px,14cqw,72px)}
+  .stopNumber{border-width:3px}
+  .levelBest{font-size:13px;padding:4px 6px;gap:2px}
+  .levelBest .ic{width:13px;height:13px}
+  .turtleParty{flex-direction:column;gap:2cqh}
+  .cheering{width:min(55cqw,35cqh)}
+  .turtleSpeech{padding:4cqh 5cqw;border-radius:25px;max-width:100%}
+  .turtleSpeech:before{width:24px;height:17px;top:-16px;left:40%;clip-path:polygon(18% 0,100% 100%,0 100%)}
+  .finishTime{font-size:15px;margin:5px 0 3cqh}
+}
+@media(max-height:550px) and (orientation:landscape){
+  .immersive .bubbleBoard .adTitle{margin-top:5px}
+  .immersive .bubbleBoard .missionTop b{font-size:13px;min-height:30px}
+  .immersive .bubbleBoard .adTitle h2{font-size:22px}
+  .immersive .bubbleBoard .mapButton{min-height:40px}
+  .immersive .mapTitle h2{font-size:clamp(22px,8cqh,37px)}
+  .immersive .mapTitle p{margin-top:7px;font-size:14px;padding:4px 12px}
+  .immersive .levelStop{--size:clamp(42px,15cqh,75px)}
+  .immersive .levelBest{top:calc(100% + 6px);font-size:13px}
+  .immersive .turtleParty{flex-direction:row}
+  .immersive .turtleSpeech{padding:4cqh 4cqw;border-radius:24px}
+  .immersive .turtleSpeech:before{display:none}
+  .immersive .turtleSpeech h2{font-size:clamp(21px,9cqh,34px)}
+  .immersive .cheering{width:34%}
+  .immersive .finishTime{font-size:14px;margin:2cqh auto}
+  .immersive .turtleSpeech p{font-size:18px}
+  .immersive .turtleSpeech button{height:39px;font-size:16px}
+}
+@media(max-height:660px) and (orientation:portrait){
+  body:has(.bubbleBoard) nav{display:none}
+  .bubbleBoard .adScene:not(.lagoon){height:clamp(345px,58svh,390px)}
+  .bubbleBoard .adBar{min-height:68px;padding-block:8px}
+  .bubbleBoard .adFriend{flex-basis:27%}
+  .bubbleBoard .adPuzzle .abcOrb{width:min(82%,17cqh)}
+  .bubbleBoard .adScene.lagoon{height:clamp(384px,68svh,440px)}
+  .turtleSpeech{padding-block:12px}
+  .cheering{width:31cqh}
+}
+@media(prefers-reduced-motion:no-preference){
+  .cheering{animation:happySwim 1.4s ease-in-out infinite}
+  .turtleSpeech{animation:pickIn .4s ease-out both}
+  .nextStop:not(.complete) .stopNumber{animation:beacon 1.15s infinite alternate ease-in-out}
+}
+@keyframes happySwim{0%,100%{transform:translateY(3%) rotate(-4deg)}50%{transform:translateY(-6%) rotate(5deg)}}
+@keyframes beacon{to{outline-offset:9px;outline-color:#ffdf3600}}
+
+
+/* Follow the coloured stream or choose its numbered stop. */
+.storyLine{display:inline-flex;align-items:center;margin-top:10px;pointer-events:auto;background:white;border-radius:34px;box-shadow:0 4px 0 #10699263;max-width:94%}
+.storyLine p{display:block;background:none;box-shadow:none;max-width:none;margin:0;padding:8px 14px 8px 19px}
+.storyLine strong{color:#6033c0;white-space:nowrap}
+.bubbleBoard .storyLine .sayGoal{background:#eeeaff;color:#6335c8;margin:4px 5px 4px 0}
+.swimTrail path.trailHit{stroke:transparent;stroke-dasharray:none;stroke-width:36px;filter:none}
+.swimTrail .openTrail .trailHit{pointer-events:stroke;cursor:pointer}
+.swimTrail .openTrail path:first-child{stroke:#a5ffbe;stroke-width:8px}
+.swimTrail :is(.brightTrail,.litTrail) path:first-child{stroke:#ffe56a;stroke-width:9px;filter:drop-shadow(0 3px 1px #b06420ad)}
+.levelStop.litStop{scale:1.08}
+.levelStop:not(:disabled):not(.complete) .stopNumber .ic{background:#623ed9}
+.nextStop .stopNumber{box-shadow:inset 0 -5px #db790c,0 0 0 5px #ffc22d,0 0 26px 12px #fff785,0 9px 0 #bd7e19}
+.bubbleBoard .adScene.homecoming{background:url(../assets/map.webp) center/cover}
+.starPrize,.missionStars{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#774500;background:#fff2bb;font-family:var(--round);border-radius:60px}
+.starPrize{font-size:clamp(32px,5cqw,54px);font-weight:630;margin:3cqh 0;padding:4px 24px}
+.missionStars{padding:2px 10px}
+.starPrize .ic,.missionStars .ic{width:1em;height:1em;fill:#ffca27;stroke:#e99c14}
+@media(prefers-reduced-motion:no-preference){
+ .swimTrail :is(.brightTrail,.litTrail) path:first-child{animation:stream 1.1s linear infinite}
+ .nextStop .stopNumber{animation:glow 1s ease-in-out infinite alternate}
+ .starPrize{animation:pickIn .4s ease-out backwards}
+}
+@keyframes stream{to{stroke-dashoffset:-44}}
+@keyframes glow{to{filter:brightness(1.12) drop-shadow(0 0 10px #fff8a0);scale:1.06}}
+@media(max-width:660px){
+ .storyLine{max-width:69%;border-radius:18px;display:flex;margin-top:7px;width:fit-content}
+ .storyLine p{padding:8px 7px 8px 11px;font-size:clamp(13px,3.3cqw,16px)}
+ .storyLine strong{display:block}
+ .bubbleBoard .storyLine .sayGoal{width:32px;height:32px}
+ .turtleSpeech .starPrize{margin:1.6cqh 0;font-size:29px}
+ .turtleSpeech p{font-size:18px}
+ .turtleSpeech .btns{gap:8px}
+ .turtleSpeech .primary{font-size:16px;padding:0 14px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .immersive .storyLine{margin-top:3px}
+ .immersive .storyLine p{margin:0}
+ .immersive .storyLine .sayGoal{height:29px;width:29px}
+ .immersive .starPrize{font-size:26px;margin:2cqh auto}
+}
+
+.bubbleBoard .mapTitle h2:focus{outline:0}
+@media(min-width:661px){
+}
+@media(max-width:660px){
+  .bubbleBoard .adScene.homecoming{background-position:88% top}
+}
+/* Pip's prologue takes over the viewport without requesting device fullscreen. */
+body:has(.pipIntro){overflow:hidden}
+body:has(.pipIntro) header{visibility:hidden}
+#activity:has(.pipIntro){position:fixed;inset:0;z-index:9;width:100%;max-width:none;overflow:auto;background:#00739f}
+#activity:has(.pipIntro) .gamebar{position:absolute;inset:0 3% auto;z-index:3;margin:16px 0;justify-content:flex-end;gap:10px}
+#activity:has(.pipIntro) .gamebar h1,#activity:has(.pipIntro) #helpGame,#activity:has(.pipIntro) .screenToggle{display:none}
+#activity:has(.pipIntro) .gameSound{display:flex!important;position:static}
+#activity:has(.pipIntro) .back{background:#fff;color:#133763;border-radius:40px;padding:11px 20px;width:auto;gap:8px;font-size:16px}
+#activity:has(.pipIntro) .bubbleBoard{border-radius:0;box-shadow:none}
+.bubbleBoard .adScene.pipIntro{height:100dvh;min-height:390px;background-size:cover;background-position:center}
+.storyCast{position:absolute;inset:9% 6% 3%;display:flex;align-items:center;justify-content:center;gap:6cqw}
+.pipDance{position:relative;filter:drop-shadow(0 15px 11px #06266262);border-radius:44%}
+.storyCast .pipDance{width:min(40cqw,76cqh)}
+.pipDance img{width:100%;display:block;pointer-events:none}
+.pipBook,.turtleSpeech{background:linear-gradient(#fff,#f1fcff);border:5px solid #fff;box-shadow:0 8px #87d9ed,0 24px 35px #07357455}
+.pipBook{position:relative;border-radius:42px;width:min(46cqw,540px);padding:clamp(19px,3cqw,46px);color:#11365b}
+.pipBook:before{content:"";position:absolute;top:44%;left:-35px;clip-path:polygon(100% 0,100% 100%,0 70%);background:#fff;width:33px;height:44px}
+.pipBook h2{font:650 clamp(29px,5cqw,69px)/1 var(--round);letter-spacing:-.03em}
+.pipBook em{color:#7641e6;font-style:normal}
+.pipBook p{font:510 clamp(17px,2cqw,27px)/1.27 var(--round);margin:1em 0}
+.pipBook .primary,.turtleSpeech .primary{font-size:clamp(18px,1.8cqw,25px);height:clamp(50px,7.5cqh,66px)}
+.bubbleBoard .pipBook .sayGoal{background:#e8deff;color:#5933bb}
+.storyOrb{display:grid;place-items:center;position:absolute;width:clamp(45px,6cqw,94px);aspect-ratio:1;border-radius:50%;border:2px solid #b6fdff;box-shadow:inset -4px -6px 12px #dfbaffae,inset 4px 6px 14px #9cffff82,0 6px 18px #0324563d;background:radial-gradient(ellipse at 25% 19%,white 2%,transparent 11%),#31bbff35;font:600 clamp(21px,3cqw,50px) var(--round);color:white;text-shadow:0 3px #1466a3}
+.orb0{top:18%;left:11%}.orb1{top:12%;left:30%}.orb2{bottom:10%;left:33%}
+.bubbleBoard .adScene.lagoon{background:url(../assets/islands.webp) center/100% 100%;height:clamp(430px,calc(100svh - 198px),640px)}
+.bubbleBoard .adScene.lagoon.vertical{background-image:url(../assets/islands-mobile.webp)}
+.mapTitle{top:5%;left:4%;text-align:left;right:auto;max-width:54%;z-index:2}
+.mapTitle h2{max-width:none;font-size:clamp(30px,5.1cqw,63px)}
+.storyLine{max-width:100%;box-shadow:0 4px #7acdda,0 9px 20px #00496833}
+.storyLine p{font-size:clamp(15px,2cqw,23px)}
+.lagoon .levelStop{--size:clamp(44px,min(7.4cqw,13cqh),84px)}
+.lagoon .levelBest{top:93%;z-index:2;padding:3px 9px;box-shadow:0 2px 0 #04607b;font-size:clamp(12px,1.4cqw,17px);background:#063b68}
+.lagoon .levelStop:disabled .stopNumber{border-color:#e8fbff;background:linear-gradient(#819ed0,#485e92);box-shadow:inset 0 -4px #324679,0 5px 0 #2244758c,0 9px 11px #00427066}
+.lagoon .stopNumber{border-width:clamp(3px,.43cqw,5px);font-size:calc(.48 * var(--size))}
+.lagoon .levelStop.nextStop .stopNumber{outline:none}
+.lagoon .swimTrail g path{vector-effect:non-scaling-stroke;filter:none;stroke-dasharray:none;stroke-linecap:round}
+.lagoon .swimTrail g .streamEdge{stroke:#005a8c99;stroke-width:clamp(12px,2cqw,21px)}
+.lagoon .swimTrail g .streamBed{stroke:#7bdef4;stroke-width:clamp(9px,1.65cqw,17px)}
+.lagoon .swimTrail g .pearls{stroke:#e3ffff;stroke-width:clamp(4px,.62cqw,7px);stroke-dasharray:1 15}
+.lagoon .swimTrail g.openTrail .streamEdge{stroke:#aa6a14}
+.lagoon .swimTrail g.openTrail .streamBed{stroke:#ffb939}
+.lagoon .swimTrail g.openTrail .pearls{stroke:#fff8b2}
+.lagoon .swimTrail g:is(.brightTrail,.litTrail) .streamBed{stroke:#ffdf48;filter:drop-shadow(0 0 5px #ffea79)}
+.lagoon .swimTrail g:is(.brightTrail,.litTrail) .pearls{stroke:white}
+.lagoon .swimTrail g.traversed{opacity:.85}
+.lagoon .swimTrail g:last-child:not(.brightTrail){display:none}
+.pipSwimmer{position:absolute;z-index:3;width:min(11cqw,19cqh);pointer-events:none;translate:-88% -122%;transition:translate .3s;filter:drop-shadow(0 4px 4px #00496588)}
+.pipSwimmer img{display:block;width:100%}
+.pipSwimmer.leftward{scale:-1 1}
+.swimming .pipSwimmer{translate:-50% -50%}
+.swimming .levelStop,.swimming .swimTrail{pointer-events:none}
+.pipSwimmer:before,.pipSwimmer:after{content:'';position:absolute;left:0;bottom:10%;width:13%;height:11%;border-radius:50%;background:#e8ffffc7;z-index:-1;box-shadow:-12px 6px #b9faffb5,-23px 1px #fff8}
+.pipSwimmer:after{left:10%;bottom:-3%;scale:.6}
+.bubbleBoard .adScene.homecoming{background-position:85% center}
+.bubbleBoard .starPrize{border:3px solid white;box-shadow:0 3px #f8c862,0 0 0 2px #fbdc7a;background:linear-gradient(#fff9d5,#ffdf76)}
+.turtleSpeech .starPrize:hover{scale:1.06}
+.turtleSpeech .starPrize:active{scale:.96}
+.turtleSpeech .btns .primary{min-width:80%}
+.turtleParty .pipDance img{width:100%}
+@media(max-aspect-ratio:4/5){
+ .storyCast{flex-direction:column;inset:10% 4% 4%;gap:2cqh}
+ .storyCast .pipDance{width:min(70cqw,39cqh)}
+ .pipBook{width:min(92cqw,480px);padding:clamp(13px,2.8cqh,26px) 14px;border-radius:28px}
+ .pipBook:before{top:-23px;left:41%;width:27px;height:23px;clip-path:polygon(0 100%,100% 100%,30% 0)}
+ .pipBook h2{font-size:clamp(32px,5cqh,48px)}
+ .pipBook p{font-size:clamp(16px,2.45cqh,23px);margin:.62em 0}
+ .pipBook .btns{gap:8px}
+ .pipBook .primary{font-size:17px;height:45px;padding:0 16px}
+ .orb0{left:6%;top:16%}.orb1{top:11%;left:70%}.orb2{top:36%;left:82%}
+}
+@media(max-width:660px){
+ .bubbleBoard .adScene.lagoon{height:clamp(386px,calc(100svh - 204px),730px)}
+}
+.lagoon.vertical .mapTitle{top:3.5%;left:3%;padding:0;max-width:51%}
+.lagoon.vertical .mapTitle h2{font-size:clamp(21px,6cqw,39px)}
+.lagoon.vertical .storyLine{margin-top:6px;max-width:100%;border-radius:16px}
+.lagoon.vertical .storyLine p{font-size:clamp(13px,3.4cqw,18px);padding:7px 5px 7px 10px}
+.lagoon.vertical .storyLine strong{display:block}
+.lagoon.vertical .pipSwimmer{width:16cqw;translate:-136% -72%}
+.lagoon.vertical.swimming .pipSwimmer{translate:-50% -50%}
+.lagoon.vertical .levelStop{--size:clamp(43px,13cqw,74px)}
+@media(max-height:550px) and (orientation:landscape){
+ .storyCast{inset:12% 4% 1%}
+ .storyCast .pipDance{width:min(35cqw,65cqh)}
+ .pipBook{width:51%;padding:13px 15px;border-radius:24px}
+ .pipBook p{font-size:clamp(14px,4.4cqh,20px);margin:.5em 0}
+ .pipBook h2{font-size:30px}.pipBook .primary{height:41px;font-size:16px;padding-inline:13px}
+ .orb1{left:26%;top:14%}.orb2{bottom:7%}
+ .immersive .lagoon .mapTitle{top:3%}
+ .immersive .lagoon .mapTitle h2{font-size:26px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pipDance img{animation:pipJig 2.2s ease-in-out infinite;transform-origin:50% 65%}
+ .storyOrb{animation:orbBob 2.2s ease-in-out infinite alternate}
+ .orb1{animation-delay:-1.3s}.orb2{animation-delay:-.6s}
+ .swimming .pipSwimmer img{animation:paddle .48s infinite alternate ease-in-out}
+ .pipSwimmer:not(.leftward) img{animation:orbBob 1.5s infinite alternate ease-in-out}
+ .lagoon.swimming .pipSwimmer img{animation:paddle .48s infinite alternate ease-in-out}
+ .swimming .pipSwimmer:before,.swimming .pipSwimmer:after{animation:wake .65s infinite}
+ .lagoon .swimTrail .brightTrail .pearls{animation:pearlFlow .95s linear infinite}
+ .turtleSpeech{animation:pickIn .47s ease-out backwards}
+ .homecoming .pipDance img{animation-duration:1.1s}
+}
+@keyframes pearlFlow{to{stroke-dashoffset:-32}}
+@keyframes wake{to{translate:-200% 40%;opacity:0}}
+@keyframes paddle{from{transform:rotate(-9deg) translateY(-4%)}to{transform:rotate(8deg) translateY(6%)}}
+@keyframes orbBob{to{translate:0 -10%}}
+@keyframes pipJig{0%,100%{transform:rotate(-5deg)}25%{transform:translateY(-7%) rotate(5deg)}50%{transform:rotate(-3deg)}75%{transform:translateY(-9%) rotate(8deg)}}
+
+@media(max-height:660px) and (orientation:portrait){#activity .bubbleBoard .adScene.pipIntro{height:100dvh;min-height:510px}}
+
+/* Bubble ABC stays edge to edge even after leaving browser fullscreen. */
+#activity.immersive:has(.bubbleBoard) .gamebar{
+ position:absolute;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));
+ left:auto;margin:0;height:auto;display:flex;gap:8px;z-index:8;width:auto
+}
+#activity.immersive:has(.bubbleBoard) .gamebar :is(h1,.screenToggle,#helpGame){display:none}
+#activity.immersive:has(.bubbleBoard) .gamebar :is(.back,.gameSound){
+ display:grid;place-items:center;position:static;transform:none;translate:none;
+ width:42px;height:42px;border-radius:50%;padding:0;background:white;color:#5030bc;
+ font-size:0;gap:0;box-shadow:0 3px 0 #18659355;grid-template-rows:100% 0
+}
+#activity.immersive:has(.bubbleBoard) .back svg{width:22px;height:22px}
+#activity.immersive .bubbleBoard .adScene{height:auto;min-height:0}
+#activity.immersive .bubbleBoard .missionTop{right:118px;top:12px}
+#activity.immersive:has(.missionTop) .gamebar .back{display:none}
+#activity.immersive .bubbleBoard:has(.missionTop) .missionTop{right:64px}
+@media(max-width:540px){
+ #activity.immersive .bubbleBoard .missionTop b{font-size:12px;padding:4px 6px;gap:4px}
+ #activity.immersive .bubbleBoard .missionTop .bubbleTime{min-width:62px;font-size:13px}
+ #activity.immersive .bubbleBoard .adTitle{margin-top:56px}
+}
+#activity.immersive:has(.bubbleBoard) .gamebar{padding:0}

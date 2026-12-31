@@ -1,0 +1,138 @@
+#activity{max-width:910px;margin:0 auto}
+.gamebar,.meter,.scene,.prompt,.answers,.feedback,.deck,.train,.duckling,.ducks,.fruit{display:flex;align-items:center;justify-content:center}
+.gamebar{position:relative;margin:32px 0 25px;text-align:center;min-height:49px}
+.gamebar h1{font-size:clamp(28px,4vw,39px);letter-spacing:-.02em}
+.back{position:absolute;left:0;font-size:16px;font-weight:750;gap:9px;color:#5a37bd}
+#helpGame{position:absolute;right:0;font:600 23px var(--round);color:var(--purple)}
+.board{background:#fff;box-shadow:0 5px 0 #e9e5f8,0 8px 32px #4f31880b;border:1px solid #ede9fb;border-radius:32px;text-align:center;padding:25px 36px 30px;--bg:#eaf7ff;--colour:#276ed1}
+.meter{justify-content:space-between;color:var(--soft);font-weight:700;font-size:16px}
+.meter .ic{width:26px;height:26px}
+.prompt{gap:12px;min-height:54px;margin:11px 0 16px}
+.prompt h2{font-size:clamp(25px,3vw,34px);line-height:1.1;font-weight:580}
+#read{color:var(--purple);background:#f5f1ff;border:none}
+.scene{border-radius:24px;position:relative;gap:34px;min-height:clamp(186px,26vh,242px);padding:18px;background:radial-gradient(circle at 8% 15%,#ffffff8f 0 10px,transparent 11px),radial-gradient(circle at 93% 78%,#ffffff91 0 16px,transparent 17px),var(--bg)}
+.answers{gap:18px;margin:25px auto 0}
+.option,.animal{font:580 42px/1 var(--round);display:grid;place-items:center;background:#fff;border-radius:19px;border:2px solid #e2dbfa;box-shadow:0 5px 0 #ded6f9;position:relative;transition:transform .15s,background .15s,border-color .15s}
+.option{width:25%;min-height:85px;padding:9px 4px;color:#5530ba}
+@media(hover:hover){
+ .option:enabled:hover,.animal:not(.open):hover{transform:translateY(-3px);border-color:#a28aff}
+}
+.option:active{transform:translateY(3px)}
+.option.retry{opacity:.48;box-shadow:none;background:#f3f0ff}
+.option.correct,.animal.paired{background:#dffbf0;color:#118861;box-shadow:0 5px 0 #66cea5;border-color:#4ec491}
+.option.correct::after{content:'✓';position:absolute;right:-6px;top:-10px;border-radius:50%;background:#139863;color:white;font:800 18px/30px DM;width:30px}
+.feedback{color:var(--soft);font-size:18px;font-weight:650;min-height:45px;margin:12px 0 4px;gap:10px}
+.feedback.success{color:#0b7856}
+.hint{display:inline-flex;gap:6px;align-items:center;justify-content:center;color:#784709;background:#fff3ce;border-radius:50px;height:44px;padding:0 20px;font-weight:750}
+.next{height:44px}
+.next .ic{rotate:180deg;width:21px}
+[data-game=abc],[data-game=croc]{--bg:#def8e8;--colour:#168966}
+[data-game=abc] .scene{overflow:hidden;justify-content:flex-end;padding-right:17%;background:#dcf8dd}
+[data-game=abc] .scene::before{content:"";position:absolute;inset:0 37% 0 0;background:url(../assets/games-1.webp) 0 0/200% auto;mask-image:linear-gradient(to right,black 0 72%,transparent 100%)}
+.bigLetter{font:625 118px/1 var(--round);background:#fff;color:#166ec4;display:grid;place-items:center;width:151px;height:151px;border-radius:28px;box-shadow:0 8px 0 #a0d6fa,0 14px 24px #004f5566;transform:rotate(-4deg);padding-bottom:10px}
+[data-game=shapes],[data-game=bee]{--bg:#fff3cb}
+[data-game=colour],[data-game=rhyme]{--bg:#ffedf5}
+.figure{height:65px;width:65px;fill:currentColor;stroke-linejoin:round}
+.outline .figure,.paintable .figure{width:144px;height:144px}
+.outline .figure{stroke:#b6730c;stroke-width:3;stroke-dasharray:6 3;fill:#ffffff91}
+.solved .outline .figure{stroke:none;fill:#7b56e8}
+.answers .figure{color:#814fe4}
+.paintable .figure{fill:white;stroke:#daaac6;stroke-width:2}
+.solved .paintable .figure{fill:var(--paint);stroke:var(--paint)}
+.swatch,.sample{display:block;width:64px;height:64px;border-radius:60% 41% 54% 43%;rotate:20deg;box-shadow:inset 0 -6px 0 #28144114;position:relative}
+.swatch:before{content:"";display:block;position:absolute;inset:18% auto auto 22%;background:#ffffffa1;width:28%;height:14%;border-radius:100%;rotate:-42deg}
+.sample{width:28px;height:28px}
+.picture,.animal.open,.fruit>div{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.picture{font-size:110px;line-height:1.25;filter:drop-shadow(0 7px 4px #301c6412)}
+:is([data-game=words],[data-game=rhyme]) .option{font-size:clamp(20px,4.4vw,34px);width:30%}
+.spelling{font:600 78px var(--round);letter-spacing:.05em;display:inline-flex;align-items:center}
+.blank{display:inline-grid;place-items:center;border:3px dashed #8967ed;color:#7746de;background:white;border-radius:17px;padding:0 .16em;line-height:1.1}
+.train,.ducks{gap:12px;width:100%}
+.wagon{position:relative;background:#32a9db;color:white;box-shadow:0 6px 0 #2984bf;border-radius:14px;width:min(18%,104px);font:600 48px/1.6 var(--round);margin-bottom:14px}
+.wagon:before,.wagon:after{content:'';position:absolute;display:block;background:#312e54;bottom:-17px;width:24px;height:24px;border-radius:50%;border:6px solid #484769;box-sizing:border-box}
+.wagon:before{left:11%}.wagon:after{right:11%}
+.wagon.blank{color:#653ce1;background:#fff;box-shadow:0 6px 0 #725bd9}
+[data-game=fruit]{--bg:#ffeae6}
+.fruit{gap:20px;font:600 50px var(--round)}
+.fruit>div{max-width:210px;letter-spacing:4px;font-size:47px;line-height:1.5;text-wrap:balance;overflow-wrap:anywhere}
+[data-game=patterns]{--bg:#d9f6fc}
+.ducks{gap:6px}
+.duck{width:76px;min-width:0}
+.ducks .blank{font:600 42px var(--round);width:11%}
+.ducks .duck{width:13%}
+.scene.solved .blank{color:#08744f;background:#d9ffe3;border-color:#29b089;border-style:solid}
+.scene.solved .ducks .blank{padding:0}
+.ducks .blank .duck{width:100%}
+.deck{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:auto;max-width:735px}
+.animal{aspect-ratio:1;color:white;background:linear-gradient(135deg,#996afa,#6839e3);border:0;box-shadow:0 5px 0 #5126b6;font-size:clamp(38px,5vw,66px)}
+.animal.open{background:#f1ecfe;box-shadow:0 5px 0 #d4c7f7}
+.animal.paired{background:#dbf8ee;box-shadow:0 5px 0 #6dd8b2}
+.finished{padding:24px 0}
+.finished h2{font-size:clamp(36px,5vw,52px);font-weight:640;margin:12px 0}
+.finished .ic{height:42px;width:42px}
+.finished p{margin:20px 0 30px;color:var(--soft);font-size:18px}
+.allstars{display:inline-block;color:#6936ce;font-weight:750;margin-top:30px}
+@media(max-width:780px){
+ [data-game=abc] .scene{padding-right:12%}
+ .gamebar{margin:16px 0}
+ .board{padding:18px 16px 24px;border-radius:22px}
+ .scene{min-height:178px;padding:14px;gap:18px}
+ .option{font-size:34px;min-height:75px;width:30%}
+ .answers{gap:13px;margin-top:18px}
+ .deck{gap:12px}
+ .fruit{gap:5px}
+ .fruit>div{font-size:35px;max-width:156px}
+ .gamebar h1{font-size:26px}
+}
+@media(max-width:560px){
+ [data-game=abc] .scene{padding-right:7%}
+ [data-game=abc] .scene::before{background-size:340% auto;background-position:14.5% top}
+ .gamebar{margin:12px 0}
+ .gamebar h1{font-size:23px}
+ .back{font-size:0;gap:0;width:42px;height:42px;justify-content:center;background:white;border-radius:50%;border:1px solid var(--border)}
+ #helpGame,#read{width:40px;height:40px}
+ .meter{font-size:14px}
+ .meter .ic{width:20px;height:20px}
+ .prompt{margin:8px 0 10px;gap:6px}
+ .prompt h2{font-size:23px}
+ .scene{min-height:158px;padding:13px 8px;gap:10px}
+ .bigLetter{font-size:79px;width:106px;height:106px;border-radius:19px}
+ .answers{gap:10px}
+ .option{min-height:69px;font-size:30px;border-radius:15px}
+ .picture{font-size:78px}
+ .spelling{font-size:46px}
+ .feedback{font-size:15px;line-height:1.3;margin:10px 0 6px}
+ .outline .figure,.paintable .figure{width:106px;height:106px}
+ .swatch,.figure,.option .duck{width:46px;height:46px}
+ .train,.ducks{gap:4px}
+ .wagon{font-size:31px;width:22%}
+ .wagon:before,.wagon:after{width:16px;height:16px;bottom:-13px;border-width:4px}
+ .ducks .blank{font-size:25px;border-width:2px;border-radius:8px}
+ .fruit{font-size:30px}
+ .fruit>div{font-size:27px;letter-spacing:0;max-width:118px;flex:1}
+ .deck{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 6px}
+ .animal{aspect-ratio:.72;font-size:clamp(22px,7.3vw,34px);border-radius:12px}
+ .finished .ic{height:32px;width:32px}
+}
+@media(max-width:375px){
+ .bigLetter{width:84px;height:92px;font-size:66px}
+ :is([data-game=words],[data-game=rhyme]) .option{font-size:17px;flex:1}
+}
+@media(min-width:781px) and (max-height:790px){
+ .gamebar{margin:14px 0}
+ .board{padding-block:18px 23px}
+ .scene{min-height:178px}
+ .prompt{margin:4px 0 10px}
+ .option{min-height:74px}
+ .feedback{min-height:38px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:no-preference){
+ @keyframes bounceIn{0%{scale:.8}65%{scale:1.1}100%{scale:1}}
+ .option.correct,.finished img,.animal.open{animation:bounceIn .3s ease-out}
+ .finished .stars svg{animation:bounceIn .36s ease-out backwards}
+ .finished .stars svg:nth-child(2){animation-delay:.1s}
+ .finished .stars svg:nth-child(3){animation-delay:.2s}
+ .finished .stars svg:nth-child(4){animation-delay:.3s}
+ .finished .stars svg:nth-child(5){animation-delay:.4s}
+}

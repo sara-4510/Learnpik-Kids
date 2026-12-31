@@ -1,0 +1,237 @@
+/* Counting Stars is the only game using this play surface. */
+#activity:has(.board[data-game="stars-count"]){max-width:1100px}
+#activity:has(.flightBoard) .gamebar{margin:20px 0 18px}
+#activity:has(.flightBoard) .gamebar h1{font-size:clamp(26px,3.1vw,37px)}
+.board[data-game="stars-count"]{padding:0;overflow:hidden;border:none;border-radius:30px;box-shadow:0 5px 0 #e7e2f6,0 14px 30px #2c225811;position:relative}
+.flightBoard{user-select:none;-webkit-user-select:none}
+.missionTop{position:absolute;top:22px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;z-index:3;pointer-events:none}
+.missionTop b,.missionTop .stars{color:white;background:#2117569e;border:1px solid #dad6fe38;border-radius:32px;display:inline-flex;align-items:center;min-height:40px;padding:6px 16px;backdrop-filter:blur(8px)}
+.missionTop b{font:540 17px var(--round);letter-spacing:.015em}
+.missionTop .stars{padding-inline:12px;gap:5px}
+.missionTop .stars svg{width:22px;height:22px;fill:#ffffff17;stroke:#bdb8f9;stroke-width:1.6}
+.missionTop .stars svg.earned{fill:#ffcd21;stroke:#ffe581}
+.cosmos{position:relative;isolation:isolate;overflow:hidden;color:white;height:clamp(390px,min(44vw,57svh),490px);background:#151252 url(../assets/stars/galaxy.webp) center center/100% 100% no-repeat}
+.cosmos:before,.cosmos:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1.45px 1.45px at 28px 30px,#fff,transparent),radial-gradient(1px 1px at 113px 98px,#a7dfff,transparent),radial-gradient(2px 2px at 165px 43px,#fff,transparent);background-size:221px 147px;opacity:.75}
+.cosmos:after{background-size:313px 198px;transform:rotate(180deg);opacity:.33}
+.task{display:flex;align-items:center;justify-content:center;gap:14px;padding:26px 0 6px}
+.task h2,.missionWon h2{font:600 clamp(35px,4vw,49px)/1.12 var(--round);letter-spacing:-.018em;text-shadow:0 4px 0 #0b053766}
+.task em{font-style:normal;color:#ffdf4f}
+.sayGoal{background:#fff2;border:1.5px solid #ffffff57;color:white;width:42px;height:42px}
+.instruction{font:550 18px/1.42 DM,sans-serif;color:#edeaff}
+.ship{position:absolute;left:12%;top:31%;height:56%;aspect-ratio:2/3;z-index:1;pointer-events:none;filter:drop-shadow(0 9px 24px #4184ff70)}
+.ship img{display:block;width:100%;height:100%;position:relative;z-index:2}
+.ship.calling{filter:drop-shadow(0 0 19px #ffed77)}
+.exhaust{position:absolute;top:94%;left:35%;width:30%;height:18%;border-radius:46% 54% 0 54%;background:radial-gradient(ellipse at top,#ffffef 10%,#ffec45 40%,#ff7f1f 66%,#ff3b11 92%);clip-path:polygon(0 0,100% 0,91% 68%,77% 46%,52% 100%,30% 48%,19% 69%);filter:blur(2px);transform-origin:50% 0}
+.ship:before{content:"";position:absolute;top:85%;left:50%;width:73%;height:37%;transform:translateX(-50%);background:radial-gradient(ellipse,#ffc15e94,transparent 69%)}
+.sparkField{position:absolute;left:34%;right:12%;top:28%;bottom:10%;display:block;z-index:2}
+.spark{position:absolute;left:var(--x);top:var(--y);width:clamp(74px,8.4vw,105px);max-height:48%;aspect-ratio:1;translate:-50% -50%;display:grid;place-items:center;touch-action:none;border-radius:42%;cursor:grab}
+.sparkField.dense .spark{width:clamp(54px,6.65vw,79px);max-height:32%}
+.spark img,.shooting{pointer-events:none;width:100%;height:100%;object-fit:contain;rotate:var(--tilt);filter:drop-shadow(0 0 14px #ffd14665);-webkit-user-drag:none}
+.spark:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#ffda5859 0,transparent 70%);scale:1.45}
+.spark[aria-pressed=true] img{display:none}
+.spark[aria-pressed=true]:before{background:transparent}
+.spark[aria-pressed=true]{cursor:pointer}
+.spark[aria-pressed=true] span{display:grid;place-items:center;font:590 clamp(22px,2.4vw,32px) var(--round);color:#f7f4ff;position:absolute;inset:16%;border-radius:50%;background:#b7b9ff26;border:2px dashed #c1bcfcba}
+.spark.dragging{cursor:grabbing;z-index:4;filter:drop-shadow(0 0 14px #ffea82)}
+.spark.dragging img{animation:none}
+.shooting{position:absolute;height:auto;z-index:7}
+.burst{position:absolute;width:8px;height:10px;pointer-events:none;z-index:8;border-radius:44%}
+.console{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 37px 24px;min-height:104px}
+.fuel{width:min(42%,390px)}
+.tankLabel{display:flex;justify-content:space-between;align-items:center;font:560 19px var(--round);margin-bottom:8px;color:#464069}
+.tankLabel b{font:600 21px var(--round);color:var(--purple)}
+.tank{display:flex;background:#efebfb;padding:4px;gap:4px;height:25px;border-radius:24px}
+.tank i{flex:1;border-radius:3px;background:#dcd6f5;transition:background .22s}
+.tank i:first-child{border-top-left-radius:9px;border-bottom-left-radius:9px}
+.tank i:last-child{border-top-right-radius:9px;border-bottom-right-radius:9px}
+.tank i.full{background:linear-gradient(#ffe267,#ffb221)}
+.over .tank i.full{background:#ff8c5a}
+.over .tankLabel b{color:#ad4628}
+.ready .tank i.full{background:linear-gradient(#60ecc0,#18bf9d)}
+.takeBack,.launchBtn,.continue{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:50px;line-height:1;font-family:var(--round);font-weight:590}
+.takeBack{height:50px;padding:0 23px;color:#584d89;font-size:19px;background:#f4f1ff;border:1.5px solid #e9e4f9}
+.takeBack:disabled{color:#8780a2}
+.launchBtn,.continue{font-size:22px;height:56px;padding:0 30px;background:linear-gradient(170deg,#8a54fb,#7037e8);color:white;box-shadow:0 5px 0 #4c26af,0 9px 16px #662fd920}
+.launchBtn .ic{width:26px;height:26px}
+.takeBack:hover:enabled,.launchBtn:hover:enabled,.continue:hover{filter:brightness(1.07)}
+.launchBtn:active,.takeBack:active,.continue:active{transform:translateY(3px)}
+.blastCount{display:none}
+.launching .sparkField,.launching .instruction,.launching .task{opacity:0;pointer-events:none}
+.launching .blastCount{position:absolute;inset:0 0 0 19%;display:grid;place-items:center;color:#ffe365;font:660 clamp(65px,9vw,124px) var(--round);text-shadow:0 5px 0 #db6527,0 0 42px #ffd52070}
+.launching .exhaust{height:44%}
+.flying .ship{translate:0 -190%}
+.missionWon{height:100%;padding:54px 20px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.missionWon img{width:clamp(74px,11vw,126px);margin-bottom:12px;filter:drop-shadow(0 0 20px #feba42a6)}
+.missionWon p{margin:12px 0 24px;font-size:18px}
+.continue{background:#ffdb4d;color:#36235a;box-shadow:0 5px 0 #f0a224}
+.continue .ic{rotate:180deg}
+@media(prefers-reduced-motion:no-preference){
+  .cosmos:before{animation:twinkle 3.8s ease-in-out infinite alternate}
+  .spark:not(.dragging) img{animation:starBob 3s var(--phase) ease-in-out infinite alternate}
+  .cosmos:not(.launching) .ship img{animation:floatShip 3.7s ease-in-out infinite alternate}
+  .exhaust{animation:flame .22s infinite alternate ease-in-out}
+  .ready .launchBtn{animation:goButton 1s infinite alternate ease-in-out}
+  .launching .ship{animation:rumble .13s infinite alternate linear}
+  .flying .ship{transition:translate 1.08s cubic-bezier(.55,.02,.72,.4)}
+  .missionWon img{animation:bounceIn .55s ease-out}
+  .spark img{transition:scale .14s}
+  .spark:hover img{scale:1.1}
+  @keyframes rumble{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+  @keyframes floatShip{from{translate:0 -2%}to{translate:0 1.2%}}
+  @keyframes starBob{from{translate:0 -4%;rotate:var(--tilt)}to{translate:0 4%;rotate:calc(var(--tilt) + 7deg)}}
+  @keyframes twinkle{from{opacity:.2}to{opacity:1}}
+  @keyframes flame{to{scale:.9 1.28}}
+  @keyframes goButton{to{box-shadow:0 5px 0 #4c26af,0 0 0 6px #a672ff38,0 4px 20px #8842ec77}}
+}
+@media(max-width:900px){
+  .cosmos{height:390px}
+  .missionTop{top:14px;left:14px;right:14px}
+  .missionTop b,.missionTop .stars{font-size:15px;gap:3px;padding:6px 11px;min-height:33px}
+  .missionTop .stars svg{width:18px;height:18px}
+  .ship{height:50%;top:36%;left:10%}
+  .sparkField{left:33%;right:10%;top:32%;bottom:8%}
+  .task{padding-top:45px}
+  .instruction{font-size:16px}
+  .console{padding:20px 22px 24px;gap:16px}
+}
+@media(max-width:660px){
+  #activity:has(.flightBoard) .gamebar{margin:9px 0 12px}
+  #activity:has(.flightBoard) .gamebar h1{font-size:24px}
+  .board[data-game="stars-count"]{border-radius:22px}
+  .cosmos{height:clamp(382px,54svh,465px);background-size:auto 100%;background-position:82% center}
+  .missionTop{top:12px;left:12px;right:12px}
+  .missionTop b,.missionTop .stars{padding:4px 10px;font-size:14px}
+  .missionTop .stars svg{width:17px;height:17px}
+  .task{padding:55px 0 7px;gap:9px}
+  .task h2{font-size:clamp(26px,6.8vw,34px)}
+  .sayGoal{width:35px;height:35px}
+  .sayGoal .ic{width:18px}
+  .instruction{font-size:14px;padding-inline:8px}
+  .ship{top:auto;bottom:6%;left:3%;width:26%;height:auto}
+  .sparkField{top:32%;left:31%;right:4%;bottom:8%}
+  .spark,.sparkField.dense .spark{width:clamp(48px,14vw,76px);max-height:30%}
+  .sparkField.dense .spark{width:clamp(42px,12.7vw,69px)}
+  .spark[aria-pressed=true] span{font-size:18px;inset:9%}
+  .console{min-height:88px;gap:12px;padding:13px 13px 18px}
+  .takeBack{width:43px;height:43px;padding:0;flex:none}
+  .takeBack span{display:none}
+  .launchBtn{height:45px;padding:0 15px;gap:5px;font-size:18px}
+  .launchBtn .ic{width:20px}
+  .tank{height:19px;gap:2px;padding:3px}
+  .fuel{flex:1}
+  .tankLabel{font-size:15px;margin-bottom:5px}
+  .tankLabel b{font-size:16px}
+  .missionWon p{font-size:16px}
+  .launching .blastCount{inset:0 0 25%;font-size:50px}
+}
+@media(max-width:385px){
+  .console{padding:10px 9px 16px;gap:8px}
+  .tankLabel{font-size:13px}
+  .tankLabel b{font-size:14px}
+  .launchBtn{padding:0 13px;font-size:16px}
+  .launchBtn .ic{display:none}
+  .instruction{font-size:13px}
+}
+@media(max-height:760px) and (min-width:661px){
+  #activity:has(.flightBoard) .gamebar{margin:10px 0}
+  .cosmos{height:clamp(340px,55svh,405px)}
+  .console{min-height:86px;padding-block:12px 16px}
+}
+
+.gamebar .screenToggle{width:auto;gap:8px;padding:0 17px;font-size:15px;color:#5730c1;background:#f1ebff;border-color:#e5dbff;position:absolute;right:0}
+.gamebar .screenToggle:hover{background:#e7dbff}
+.screenToggle .ic{width:19px;height:19px}
+#activity:has(.flightBoard) #helpGame{right:160px}
+.gameSound{position:absolute;left:0}
+@media(max-width:760px){
+  .gamebar .screenToggle{width:41px;height:41px;padding:0}
+  .screenToggle span{display:none}
+  #activity:has(.flightBoard) #helpGame{right:49px;width:41px;height:41px}
+  #activity:has(.flightBoard) .gamebar h1{font-size:clamp(19px,5.9vw,25px)}
+}
+@media(max-width:470px){
+  #activity:has(.flightBoard) .gamebar{padding-right:48px}
+}
+
+/* The same layout is available when the browser can only fill its viewport. */
+html:has(#activity.immersive){overflow:hidden}
+body:has(#activity.immersive) :is(header,footer,.skip){visibility:hidden}
+#activity.immersive{
+  position:fixed;inset:0;z-index:80;max-width:none;width:100%;height:100%;height:100dvh;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display:flex;flex-direction:column;background:#fff;overflow:auto;overscroll-behavior:contain
+}
+#activity.immersive .gamebar{flex:none;margin:0 2.3vw;height:clamp(56px,8vh,76px)}
+#activity.immersive .gamebar h1{font-size:clamp(20px,3.1vw,32px)}
+#activity.immersive .back{display:none}
+#activity.immersive #helpGame{right:196px}
+.immersive .flightBoard{border-radius:0;box-shadow:none;flex:auto;display:flex;flex-direction:column;min-height:0}
+.immersive .cosmos{flex:1;height:auto;min-height:0}
+.immersive .console{flex:none;padding-inline:5vw}
+.immersive .fuel{width:min(46%,650px)}
+.immersive .ship{height:min(56%,31vw);left:7%;top:53%;translate:0 -43%}
+.immersive .flying .ship{translate:0 -260%}
+.immersive .sparkField{left:33%;right:9%;top:26%;bottom:7%}
+.immersive .spark{width:min(11.2vw,15vh);max-height:44%}
+.immersive .sparkField.dense .spark{width:min(9.6vw,12.5vh);max-height:30%}
+.immersive .spark[aria-pressed=true] span{font-size:clamp(21px,3vw,48px)}
+.immersive .task h2{font-size:clamp(30px,4vw,62px)}
+.immersive .instruction{font-size:clamp(17px,1.6vw,25px)}
+.immersive .missionWon{position:absolute;inset:0}
+@media(max-width:760px){
+  #activity.immersive #helpGame{right:49px}
+  #activity.immersive .gameSound{height:41px;width:41px}
+}
+@media(max-aspect-ratio:1/1) and (min-height:480px){
+  .immersive .cosmos{background-size:auto 100%;background-position:82% center}
+  .immersive .ship{height:auto;width:clamp(106px,32vw,255px);top:auto;bottom:8%;left:3%;translate:none}
+  .immersive .flying .ship{translate:0 -105vh}
+  .immersive .task{padding-top:clamp(58px,8vh,105px)}
+  .immersive .sparkField{left:37%;right:3%;top:max(134px,23%);bottom:4%}
+  .immersive .spark{width:15vw}
+  .immersive .sparkField.dense .spark{width:13.6vw}
+  .immersive .spark[aria-pressed=true] span{font-size:clamp(19px,5vw,36px)}
+  .immersive .console{padding-inline:3.5vw}
+  .immersive .launching .blastCount{inset:0 0 24%}
+}
+@media(max-width:660px) and (min-height:480px){
+  .immersive .task h2{font-size:clamp(25px,7.6vw,37px)}
+  .immersive .instruction{font-size:clamp(13px,3.7vw,18px)}
+  .immersive .console{gap:9px}
+}
+@media (min-width:900px) and (min-height:551px) and (max-height:720px) {
+  .immersive .task{padding-top:17px}
+  .immersive .task h2{font-size:clamp(34px,6.8vh,47px)}
+  .immersive .instruction{font-size:18px}
+  .immersive .sparkField{top:30%}
+}
+@media(max-height:550px) and (orientation:landscape){
+  .immersive .cosmos{background-size:100% 100%;background-position:center}
+  #activity.immersive .gamebar{height:46px;min-height:46px}
+  #activity.immersive .gamebar h1{font-size:21px}
+  #activity.immersive .gamebar .round{height:38px;width:38px;padding:0}
+  #activity.immersive #helpGame{right:47px}
+  .immersive .screenToggle span{display:none}
+  .immersive .missionTop{top:8px;left:10px;right:10px}
+  .immersive .missionTop b,.immersive .missionTop .stars{font-size:13px;min-height:29px;gap:2px;padding:4px 9px}
+  .immersive .missionTop .stars svg{width:15px;height:15px}
+  .immersive .task{padding:5px 0 1px;gap:6px}
+  .immersive .task h2{font-size:clamp(20px,3.8vw,30px)}
+  .immersive .sayGoal{height:33px;width:33px}
+  .immersive .instruction{font-size:14px}
+  .immersive .console{min-height:60px;padding:5px 4vw 10px}
+  .immersive .launchBtn,.immersive .takeBack,.immersive .continue{font-size:17px;height:40px;padding-inline:16px}
+  .immersive .takeBack span{display:inline}
+  .immersive .takeBack{width:auto}
+  .immersive .tankLabel,.immersive .tankLabel b{font-size:15px;margin:0}
+  .immersive .tank{height:17px;padding:3px}
+  .immersive .ship{width:auto;bottom:auto;top:56%;left:10%;height:58%}
+  .immersive .sparkField{left:29%;top:max(67px,27%);bottom:3%}
+  .immersive .spark{width:min(10vw,17vh)}
+  .immersive .sparkField.dense .spark{width:min(9vw,14vh)}
+  .immersive .spark[aria-pressed=true] span{font-size:17px;inset:7%}
+  .immersive .missionWon{padding:16px}
+  .immersive .missionWon img{width:min(72px,16vh);margin-bottom:6px}
+  .immersive .missionWon h2{font-size:27px}
+  .immersive .missionWon p{margin:3px 0 10px;font-size:15px}
+}
